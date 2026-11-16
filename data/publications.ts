@@ -113,7 +113,7 @@ export const publications: Publication[] = [
   {
     id: "kim-2026-endoscopist-ergonomics",
     title: "Quantitative Ergonomic Assessment of Endoscopists Using Wearable Inertial Measurement Units and Optical Motion Capture",
-    authors: "Kim, S.H., Baek, S., Hur, B., Bae, Y., Lee, Y., Kim, D., Choi, H.S.",
+    authors: "Kim, S.H.*, Baek, S.*, Hur, B., Bae, Y., Lee, Y., Choi, H.S., Kim, D.",
     venue: "Under review",
     status: "submitted",
     year: 2026,
@@ -121,7 +121,8 @@ export const publications: Publication[] = [
     type: "manuscript",
     group: "main",
     tags: [],
-    links: {},
+    links: {code: "https://github.com/mintlabkorea/endoscopist-ergonomics-imu-omc"},
+    note: "* Equal contribution",
   },
   {
     id: "choi-2026-quantum-critic-ppo",

@@ -223,7 +223,7 @@ export const publications: Publication[] = [
     type: "journal",
     tags: ["Wearable", "Rehabilitation", "Multimodal Sensing"],
     links: { paper: "https://ieeexplore.ieee.org/abstract/document/11028117" },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   {
     id: "kim-2025-natcomm",
@@ -276,7 +276,7 @@ export const publications: Publication[] = [
     type: "journal",
     tags: ["Wearable Robots", "Computer Vision"],
     links: { paper: "https://www.science.org/doi/full/10.1126/scirobotics.adj8812" },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   {
     id: "rho-2024-tii",
@@ -307,7 +307,7 @@ export const publications: Publication[] = [
         { label: "The Engineer", url: "https://www.theengineer.co.uk/content/news/ankle-exosuit-takes-stroke-rehab-about-of-lab-and-into-everyday-settings/" },
       ],
     },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   {
     id: "diaz-2023",
@@ -342,7 +342,7 @@ export const publications: Publication[] = [
     type: "journal",
     tags: ["Action Segmentation", "Computer Vision"],
     links: { paper: "https://www.sciencedirect.com/science/article/pii/S003132032200245X" },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   // ── 2021 Journals ──────────────────────────────────────────────────────────
   {
@@ -355,7 +355,7 @@ export const publications: Publication[] = [
     type: "journal",
     tags: ["Soft Robotics", "Grasping", "Force Estimation"],
     links: { paper: "https://ieeexplore.ieee.org/document/9508889" },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   {
     id: "song-2021-tro",
@@ -426,7 +426,7 @@ export const publications: Publication[] = [
     type: "journal",
     tags: ["Neuroscience", "HRI"],
     links: { paper: "https://pubmed.ncbi.nlm.nih.gov/32504729/" },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   {
     id: "kang-2020-ral",
@@ -438,7 +438,7 @@ export const publications: Publication[] = [
     type: "journal",
     tags: ["Soft Robotics", "Force Estimation", "Wearable"],
     links: { paper: "https://ieeexplore.ieee.org/document/8957430" },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   // ── 2019 Journals ──────────────────────────────────────────────────────────
   {
@@ -459,7 +459,7 @@ export const publications: Publication[] = [
         { label: "Yonhap News", url: "https://www.yna.co.kr/view/AKR20190130153800017?input=1195m" },
       ],
     },
-    note: "*Equal contribution",
+    note: "* Equal contribution",
   },
   // ── Conference Papers ───────────────────────────────────────────────────────
   {

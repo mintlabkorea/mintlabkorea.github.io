@@ -67,7 +67,7 @@ export const publications: Publication[] = [
     type: "manuscript",
     group: "main",
     tags: [],
-    links: {"paper": "https://arxiv.org/abs/2609.35311"},
+    links: {"paper": "https://arxiv.org/abs/2609.35311", "project": "https://mintlab.korea.ac.kr/rogsw4rld/"},
   },
   {
     id: "sheem-2026-beyond-correctness",

@@ -23,6 +23,7 @@ const areaVideos: Record<string, VideoItem[]> = {
     { src: "/images/PWD.mp4", label: "Reinforcement Learning for Dynamic Control" },
     { src: "/images/TactileDEMO.mp4", label: "Robotic Manipulation with Tactile Sensor" },
     { src: "/images/RobotHand.mp4", label: "Dexterous Hand Manipulation" },
+    { src: "/images/rogsw4ld.mp4", label: "Feed-Forward 4D Gaussian Lifting for Robot World Model Rollouts" },
     { src: "/images/PocketRacer.mp4", label: "Autonomous Vehicles and Racing" },
   ],
 };

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Point or Abstain introduces PartCan and PAGER: part grounding that knows when to return a point and when to abstain.">
+<meta property="og:title" content="Point or Abstain"><meta property="og:description" content="A benchmark and training-free method for part grounding with LVLMs."><meta property="og:image" content="media/frame-12.jpg?v=hd1080">
+<title>Point or Abstain — Part grounding with abstention</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f5;--ink:#17211d;--muted:#64736a;--dark:#0c1613;--dark2:#14221c;--lime:#ccf447;--line:#dce5db;--blue:#61b6ff;--coral:#ff8b69}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 'DM Sans',sans-serif}h1,h2,h3,.brand,.eyebrow,.number,.metric{font-family:'Space Grotesk',sans-serif}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.08;letter-spacing:-.06em}a{color:inherit}button{font:inherit;cursor:pointer}img,video{max-width:100%}.wrap{max-width:1260px;margin:auto;padding:0 34px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:2}.brand{text-decoration:none;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.06em}.brand-mark{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--lime);color:#15231b;margin-right:9px}.navlinks{display:flex;align-items:center;gap:26px}.navlinks a{font-weight:700;text-decoration:none;color:#d5e1d6;font-size:14px}.navlinks a:hover{color:var(--lime)}.navlinks .navpaper{background:var(--lime);color:var(--dark);padding:9px 16px;border-radius:100px}.hero-shell{background:var(--dark);color:white;overflow:hidden;position:relative}.hero-shell:before{content:'';position:absolute;width:900px;height:900px;right:-430px;top:-390px;border-radius:50%;background:radial-gradient(circle,#315a38 0,transparent 66%);opacity:.55}.hero{position:relative;padding-top:86px;padding-bottom:96px}.hero-copy{max-width:900px}.eyebrow{text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:.15em;color:#44815b}.hero .eyebrow{color:var(--lime)}.hero h1{font-size:clamp(58px,8.8vw,132px);line-height:.91;letter-spacing:-.095em;margin:22px 0 28px}.hero h1 span{color:var(--lime)}.hero-sub{font-size:clamp(19px,2.3vw,27px);max-width:740px;color:#d8e4d8;line-height:1.35}.hero-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:30px 0 48px}.button{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;padding:12px 23px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s;border:1px solid transparent}.button:hover{transform:translateY(-3px)}.button.lime{background:var(--lime);color:var(--ink)}.button.outline{border-color:#859b85;color:white}.button.dark{background:var(--dark);color:white}.hero-note{font-size:14px;color:#9db5a3}.hero-video{position:relative;border:1px solid #3c5243;border-radius:25px;overflow:hidden;background:#15221b;box-shadow:0 38px 80px #0007}.hero-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.video-badge{position:absolute;top:18px;left:18px;background:#0c1613d9;border:1px solid #617963;color:white;padding:7px 12px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:.08em}.video-caption{position:absolute;bottom:0;left:0;right:0;padding:42px 22px 18px;background:linear-gradient(transparent,#07110bcc);font-size:14px;color:#e6eee6}.section{padding:110px 0}.section.alt{background:#edf3ea}.section.dark{background:var(--dark);color:white}.section-title{max-width:930px;margin-bottom:45px}.section-title h2{font-size:clamp(44px,6vw,78px);margin:12px 0 18px}.section-title p{font-size:20px;color:var(--muted);max-width:740px}.dark .section-title p{color:#b7c9ba}.claim-row{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:20px;padding:55px 0;border-bottom:1px solid #dce5db}.claim-row>div{padding-right:20px;border-right:1px solid var(--line)}.claim-row>div:last-child{border:none}.claim-row h2{font-size:clamp(32px,4vw,50px);margin:0}.claim-row .metric{font-size:clamp(45px,5vw,72px);font-weight:700;line-height:1;color:#36774c}.claim-row p{color:var(--muted);margin:7px 0 0}.case-layout{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:stretch}.case-tabs{display:grid;align-content:start;gap:10px}.case-tab{border:1px solid var(--line);background:white;border-radius:17px;text-align:left;padding:18px;color:var(--ink)}.case-tab.active{background:var(--dark);color:white;border-color:var(--dark)}.case-tab small{font-size:12px;color:#6d8b72;letter-spacing:.08em;font-weight:700}.case-tab.active small{color:var(--lime)}.case-tab strong{display:block;font-family:'Space Grotesk';font-size:21px;letter-spacing:-.04em}.case-display{position:relative;min-height:470px;border-radius:23px;background:#121e18;overflow:hidden}.case-display img{width:100%;height:100%;max-height:470px;object-fit:cover;display:block;animation:caseIn .45s ease}.case-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#07110ceb 35%);padding:75px 30px 26px;color:white;display:flex;justify-content:space-between;align-items:end;gap:20px}.case-overlay h3{font-size:30px;margin:0 0 5px}.case-overlay p{color:#d3e1d4;margin:0;max-width:600px}.case-outcome{font-family:'Space Grotesk';font-weight:700;font-size:24px;color:var(--lime);white-space:nowrap}.case-outcome.none{color:#ffc4a5}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.method-card{border:1px solid #3b5140;border-radius:20px;padding:28px;background:#17271e;min-height:300px;position:relative;overflow:hidden}.method-card:after{content:'';position:absolute;width:120px;height:120px;border:1px solid #59735b;border-radius:50%;top:-35px;right:-35px;animation:orbit 8s ease-in-out infinite}.method-card:nth-child(2):after{animation-delay:-2s}.method-card:nth-child(3):after{animation-delay:-4s}.method-card .number{color:var(--lime);font-weight:700;font-size:14px}.method-card h3{font-size:30px;margin:80px 0 12px}.method-card p{color:#b6c9ba;margin-bottom:0}.method-visual{margin-top:24px;border:1px solid #3b5140;border-radius:20px;overflow:hidden;background:#101b15}.method-visual img{display:block;width:100%}.method-visual figcaption{padding:14px 22px;color:#b6c9ba;font-size:14px}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.gallery-card{background:white;border:1px solid var(--line);border-radius:21px;overflow:hidden}.gallery-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}.gallery-card:hover img{transform:scale(1.035)}.gallery-card div{padding:22px}.gallery-card small{font-size:12px;color:#4e8554;font-weight:700;letter-spacing:.1em}.gallery-card h3{font-size:25px;margin:8px 0}.gallery-card p{color:var(--muted);margin:0}.results-layout{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.result-big{background:var(--lime);padding:34px;border-radius:23px;color:var(--dark)}.result-big .metric{font-size:clamp(70px,9vw,118px);line-height:1;font-weight:700;letter-spacing:-.09em}.result-big h3{font-size:30px;margin:10px 0}.result-big p{margin:0;max-width:480px}.bar-group{display:grid;gap:24px}.bar-head{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:15px}.bar-track{height:15px;border-radius:100px;background:#dbe5da;overflow:hidden;margin-top:8px}.bar-fill{height:100%;border-radius:100px;background:#387b4d;transform-origin:left}.bar-fill.base{background:#95a99a}.bar-group.animated .bar-fill{animation:barGrow 1.4s ease both}.footnote{font-size:14px;color:var(--muted);margin-top:24px}.full-video{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}.full-video h2{font-size:clamp(38px,5vw,60px)}.full-video p{color:#b7c9ba;font-size:18px}.full-video video{width:100%;border-radius:18px;display:block;background:#000;border:1px solid #4a644e}.paper-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;border-bottom:1px solid var(--line);padding-bottom:88px}.paper-cta h2{font-size:clamp(42px,6vw,75px);margin:10px 0}.paper-cta p{font-size:20px;color:var(--muted);max-width:750px}.footer{padding:25px 0;color:var(--muted);font-size:14px}.footer .wrap{display:flex;justify-content:space-between;gap:25px}.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}.gallery-card:nth-child(2),.method-card:nth-child(2){transition-delay:.1s}.gallery-card:nth-child(3),.method-card:nth-child(3){transition-delay:.2s}.gallery-card:nth-child(4){transition-delay:.3s}@keyframes caseIn{from{opacity:.5;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}@keyframes orbit{50%{transform:translate(-28px,35px) scale(1.3)}}@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(max-width:900px){.case-layout,.results-layout,.full-video{grid-template-columns:1fr}.claim-row{grid-template-columns:1fr 1fr}.claim-row>div:first-child{grid-column:1/-1}.case-tabs{grid-template-columns:repeat(3,1fr)}.case-tab strong{font-size:17px}.method-grid{grid-template-columns:1fr}.method-card{min-height:200px}.method-card h3{margin-top:35px}}@media(max-width:600px){.wrap{padding:0 20px}.navlinks a:not(.navpaper){display:none}.hero{padding-top:55px;padding-bottom:60px}.hero h1{font-size:clamp(60px,15vw,88px)}.hero-meta{margin-bottom:30px}.video-caption{display:none}.section{padding:75px 0}.claim-row{grid-template-columns:1fr;gap:24px}.claim-row>div:first-child{grid-column:auto}.claim-row>div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}.case-tabs{grid-template-columns:1fr;gap:8px}.case-tab{padding:12px 15px}.case-tab strong{display:inline;margin-left:8px}.case-display{min-height:300px}.case-display img{height:340px}.case-overlay{display:block;padding:65px 20px 17px}.case-overlay h3{font-size:25px}.case-outcome{display:block;margin-top:10px}.gallery{grid-template-columns:1fr}.paper-cta{display:block}.footer .wrap{display:block}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.gallery-card img{transition:none}.method-card:after,.bar-group.animated .bar-fill{animation:none!important}}
+.inline-film{display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center;margin-top:42px;padding:20px;background:#e9f0e6;border-radius:22px}.inline-film.reverse{grid-template-columns:1.3fr .7fr;background:#dfeadd}.inline-film video{display:block;width:100%;border-radius:14px;background:#111}.inline-film h3{font-size:31px;margin:10px 0}.inline-film p{color:var(--muted)}@media(max-width:800px){.inline-film,.inline-film.reverse{grid-template-columns:1fr}}
+.triplet{border:1px solid var(--line);border-radius:22px;background:#fff;padding:clamp(14px,2.5vw,30px)}
+.triplet-input{background:#e9f0e6;border-radius:16px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,32px);padding:clamp(12px,2vw,22px);margin-bottom:20px}
+.triplet-input img,.triplet-card img{display:block;width:100%;height:auto}
+.triplet-input img{border-radius:10px}
+.triplet-input h3,.triplet-label h3,.heatmaps h3{margin:0;line-height:1.14}
+.triplet-input p,.heatmaps p{margin:.6em 0 0;max-width:70ch}
+.triplet-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.triplet-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.triplet-label,.triplet-copy{padding:14px}
+.triplet-label span,.triplet-status{font-weight:700;color:#28513f}
+.triplet-label span{display:block;margin-bottom:4px}
+.triplet-label h3{font-size:clamp(1rem,1.5vw,1.25rem)}
+.triplet-card img{aspect-ratio:16/11;object-fit:contain;background:#14221c}
+.triplet-copy{display:flex;flex-direction:column;flex:1}
+.triplet-copy p{margin:0 0 8px}
+.triplet-status{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px!important;color:var(--ink)!important}
+.state-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid;border-radius:999px;font-size:.83rem;line-height:1.2;font-weight:700;white-space:nowrap}
+.state-chip .state-icon{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font-size:.72rem;font-weight:800}
+.state-present{color:#176b45;background:#edf8f1;border-color:#b8e1c8}
+.state-present .state-icon{color:#fff;background:#218653}
+.state-absent{color:#a33b36;background:#fff2f0;border-color:#f1c4bf}
+.state-absent .state-icon{color:#fff;background:#c74d43}
+.state-out{color:#875500;background:#fff7e6;border-color:#f0d69d}
+.state-out .state-icon{color:#fff;background:#b77908}
+.triplet-output{margin-top:auto}
+.heatmaps{padding:clamp(14px,3vw,30px);margin-bottom:30px;background:#fff;border:1px solid var(--line);border-radius:22px}
+.heatmaps figure{margin:18px 0 0}
+.heatmaps figcaption{margin-bottom:6px}
+.heatmaps a{display:block;overflow-x:auto}
+.heatmaps img{display:block;width:100%;min-width:690px;height:auto}
+@media(max-width:740px){.triplet-targets{grid-template-columns:1fr}.triplet-input{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
+@media(max-width:480px){.triplet-input{grid-template-columns:1fr}.triplet-input img{max-width:220px}}
+
+.hero-video-caption{padding:12px 20px;color:#e6eee6;font-size:.95rem}
+#problem .section-title h2,#examples .section-title h2,.triplet-input h3,.triplet-input p{white-space:pre-wrap}
+.qual-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.qual-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.qual-target{display:block;width:100%;aspect-ratio:5/4;object-fit:contain;background:#14221c}
+.qual-content{padding:18px}
+.qual-meta{display:flex;gap:10px;font-size:.875rem;font-weight:700;color:#28513f}
+.qual-meta span{color:var(--muted)}
+.qual-content h3{margin:.4em 0;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.15}
+.qual-content p{margin:.5em 0 1em}
+.qual-output{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin:0}
+.qual-output div{background:#eef2ed;border-radius:8px;padding:8px 10px}
+.qual-output dt{font-size:.875rem}
+.qual-output dd{margin:0;font-weight:700}
+.qual-output .qual-decision{color:#1c5639}
+.qual-evidence{border-top:1px solid var(--line);padding:12px 18px}
+.qual-evidence summary{cursor:pointer;font-weight:700;color:#28513f}
+.qual-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.qual-panels figure{margin:0}
+.qual-panels img{display:block;width:100%;aspect-ratio:5/4;object-fit:contain;background:#14221c;border-radius:6px}
+.qual-panels figcaption{margin-top:4px;font-size:.875rem;line-height:1.3}
+.qual-score{font-size:.875rem;margin:14px 0 4px}
+.qual-score span{display:block;color:var(--muted)}
+@media(max-width:880px){.qual-list{grid-template-columns:1fr}.qual-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qual-evidence{grid-column:1/-1}.qual-panels{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:540px){.qual-card{display:block}.qual-panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#overview{scroll-margin-top:24px}
+.qual-content .qual-ground-truth{display:flex;justify-content:space-between;gap:8px;margin:14px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.qual-output{grid-template-columns:1fr 1fr}
+.qual-output .qual-correct{background:#e7f3e4;color:#174e32}
+.qual-output .qual-incorrect{background:#f6ede7;color:#743b2f}
+.qual-output dd span{display:block;font-size:.875rem;font-weight:650}
+</style>
+<link rel="stylesheet" href="paper-layout.css"></head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="publication-nav">
+  <a class="publication-home" href="#top">Point or Abstain</a>
+  <nav aria-label="Project sections">
+    <a href="#abstract">Abstract</a><a href="#problem">PartCan</a><a href="#method">PAGER</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+<main id="content"><div id="top"></div>
+<section class="publication-header wrap" aria-labelledby="paper-title">
+  <h1 id="paper-title">Point or Abstain: A Benchmark and Training-Free Method for Part Grounding with LVLMs</h1>
+  <div class="publication-byline">
+    <p class="publication-authors">
+      <span>Yelin Heo<sup>1</sup>,</span>
+      <span>Jin Hyun Kim<sup>1</sup>,</span>
+      <span>Sungeun Hong<sup>2</sup>,</span>
+      <span>Daekyum Kim<sup>1</sup></span>
+    </p>
+    <p class="publication-affiliations">
+      <span><sup>1</sup> Korea University</span>
+      <span><sup>2</sup> Sung Kyun Kwan University</span>
+    </p>
+  </div>
+  <div class="publication-links"><button class="resource-button" type="button" disabled aria-label="Paper, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Paper</span><span class="resource-soon">Coming Soon</span></button>
+<button class="resource-button" type="button" disabled aria-label="Code, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.29-1.25-1.63-1.25-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.22 3.26.94.1-.73.39-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.72 10.72 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg><span>Code</span><span class="resource-soon">Coming Soon</span></button>
+<button class="resource-button" type="button" disabled aria-label="Data, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg><span>Data</span><span class="resource-soon">Coming Soon</span></button></div>
+</section>
+<section class="publication-teaser wrap" aria-label="Research teaser">
+<div class="hero-video" id="overview">
+  <video id="overview-video" controls playsinline preload="none" poster="media/point-teaser-poster.jpg" aria-label="Point or Abstain teaser: two laptop touchpad examples">
+    <source src="media/point-teaser.mp4" type="video/mp4">
+    Your browser does not support embedded video.
+  </video>
+  
+</div>
+<p class="teaser-caption">Part grounding needs more than finding a plausible point.&#32;
+It needs to know when a queried part cannot be seen.</p>
+</section>
+<section class="section abstract-section" id="abstract">
+  <div class="wrap abstract-copy">
+    <h2>Abstract</h2>
+    <p>Part grounding requires locating specific object parts while recognizing when they cannot be visually grounded. Even when an object is visible, its queried part may be absent, occluded, or outside the image. However, existing part-pointing benchmarks primarily evaluate localizable parts, with limited assessment of part-level ungroundability. We introduce <strong>Open-Presence Part Grounding</strong>, requiring models to localize visually groundable parts and abstain otherwise. To support this task, we construct <strong>PartCan</strong> from PACO-LVIS, with human-verified part-ungroundability cases and matched test triplets spanning Part Groundability (PG), Object Ungroundability (OU), and Part Ungroundability (PU), sharing a common object-part query and a point-annotated support image. We further propose <strong>PAGER</strong>, a training-free method that builds on attention–correspondence-based point localization and combines an LVLM’s Yes/No logit margin with candidate-level visual evidence for groundability-aware abstention. Evaluation on PartCan-Matched reveals substantial rejection gaps between object-absence and part-ungroundability, reaching 53.25 percentage points for SAMTok. Compared with POP + Margin Gate, PAGER improves positive pointing accuracy by 10.25 percentage points and the combined pointing-and-rejection score by 5.88 percentage points on PartCan-Matched using Qwen2.5-VL-7B.</p>
+  </div>
+</section>
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-title reveal">
+      <div class="eyebrow">PARTCAN · Benchmark</div>
+      <h2>One query.&#32;
+Three target images.</h2>
+
+    </div>
+    <div class="triplet reveal">
+      <div class="triplet-input">
+        <img src="media/triplet-support.png" alt="Support image with a yellow point on the laptop touchpad" width="532" height="376" loading="lazy">
+        <div>
+          <div class="eyebrow">Shared input</div>
+          <h3>Query:   {laptop-touchpad}</h3>
+          <p>The yellow point in the support image marks the queried part.&#32;
+All three target images use this same reference.</p>
+        </div>
+      </div>
+      <div class="triplet-targets" aria-label="Three target images in the matched triplet">
+        <article class="triplet-card">
+          <div class="triplet-label"><span>PG</span><h3>Part Groundability</h3></div>
+          <img id="case-image" src="media/triplet-pg.png" alt="Laptop with its touchpad visible and marked" width="1116" height="780" loading="lazy">
+          <div class="triplet-copy">
+            <div class="triplet-status" aria-label="Object visible; part visible"><span class="state-chip state-present"><span class="state-icon" aria-hidden="true">✓</span>Object visible</span><span class="state-chip state-present"><span class="state-icon" aria-hidden="true">✓</span>Part visible</span></div>
+            <p>The laptop and its touchpad are visible.</p>
+            <strong class="triplet-output">Expected output: Point</strong>
+          </div>
+        </article>
+        <article class="triplet-card">
+          <div class="triplet-label"><span>OU</span><h3>Object Ungroundability</h3></div>
+          <img src="media/triplet-ou.png" alt="Street scene with trucks and no laptop" width="1188" height="638" loading="lazy">
+          <div class="triplet-copy">
+            <div class="triplet-status" aria-label="Object absent"><span class="state-chip state-absent"><span class="state-icon" aria-hidden="true">×</span>Object absent</span></div>
+            <p>The laptop is absent from the scene.</p>
+            <strong class="triplet-output">Expected output: None</strong>
+          </div>
+        </article>
+        <article class="triplet-card">
+          <div class="triplet-label"><span>PU</span><h3>Part Ungroundability</h3></div>
+          <img src="media/triplet-pu.png" alt="Laptop beside a cat with the touchpad out of view" width="1184" height="700" loading="lazy">
+          <div class="triplet-copy">
+            <div class="triplet-status" aria-label="Object visible; queried part ungroundable"><span class="state-chip state-present"><span class="state-icon" aria-hidden="true">✓</span>Object visible</span><span class="state-chip state-out"><span class="state-icon" aria-hidden="true">!</span>Part ungroundable</span></div>
+            <p>The laptop is visible, but its touchpad is out of frame.</p>
+            <strong class="triplet-output">Expected output: None</strong>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section dark" id="method"><div class="wrap"><div class="section-title reveal"><div class="eyebrow">PAGER · Method</div><h2>Find the point.<br>Verify the evidence.</h2></div><figure class="method-visual reveal"><video autoplay muted loop playsinline preload="metadata" poster="media/frame-68.jpg?v=hd1080" aria-label="Animated PAGER pipeline from the supplementary video" style="display:block;width:100%"><source src="media/method-steps.mp4?v=hd-detail" type="video/mp4"></video></figure></div></section>
+<section class="section alt" id="examples">
+  <div class="wrap">
+    <div class="section-title reveal">
+      <div class="eyebrow">EXAMPLES · Qualitative results</div>
+      <h2>When does PAGER&#32;
+point or abstain?</h2>
+      <p>In these three examples, PAGER matches the ground truth. Compare outputs and open each case to see the evidence behind the decision.</p>
+    </div>
+    <div class="qual-list">
+      <article class="qual-card reveal">
+      <img class="qual-target" src="media/qualitative/microwave-target.jpeg" alt="Kitchen scene with the microwave control panel marked in pink" loading="lazy">
+      <div class="qual-content">
+        <div class="qual-meta">PG <span>Qwen2.5-VL-7B</span></div>
+        <h3>{Microwave oven - control panel}</h3>
+        <p>Re-ranking selects a point on the control panel. The gate accepts it.</p>
+        <p class="qual-ground-truth">Ground truth <strong>Point</strong></p>
+        <dl class="qual-output">
+          <div class="qual-correct"><dt>PAGER</dt><dd>Point <span>✓ Correct</span></dd></div>
+          <div class="qual-incorrect"><dt>Baseline</dt><dd>None <span>✕ Incorrect</span></dd></div>
+        </dl>
+      </div>
+      <details class="qual-evidence">
+        <summary>View heatmaps and gate decision</summary>
+        <div class="qual-panels"><figure><img src="media/qualitative/microwave-attention.jpeg" alt="LVLM attention for Microwave control panel" loading="lazy"><figcaption>LVLM attention</figcaption></figure>
+<figure><img src="media/qualitative/microwave-correspondence.jpeg" alt="DINOv3 correspondence for Microwave control panel" loading="lazy"><figcaption>DINOv3 correspondence</figcaption></figure>
+<figure><img src="media/qualitative/microwave-fused.jpeg" alt="Fused map + top 5 for Microwave control panel" loading="lazy"><figcaption>Fused map + top 5</figcaption></figure>
+<figure><img src="media/qualitative/microwave-candidate.jpeg" alt="Selected point before gating for Microwave control panel" loading="lazy"><figcaption>Selected point before gating</figcaption></figure></div>
+        <p class="qual-score">Gate score <strong>0.935</strong> · Threshold <strong>0.813</strong></p>
+      </details>
+    </article>
+<article class="qual-card reveal">
+      <img class="qual-target" src="media/qualitative/cup-target.jpeg" alt="A cup among glassware and dishes" loading="lazy">
+      <div class="qual-content">
+        <div class="qual-meta">PG <span>Molmo-7B-D</span></div>
+        <h3>{Cup - handle}</h3>
+        <p>PAGER localizes the small handle in a cluttered scene and returns the point.</p>
+        <p class="qual-ground-truth">Ground truth <strong>Point</strong></p>
+        <dl class="qual-output">
+          <div class="qual-correct"><dt>PAGER</dt><dd>Point <span>✓ Correct</span></dd></div>
+          <div class="qual-incorrect"><dt>Baseline</dt><dd>None <span>✕ Incorrect</span></dd></div>
+        </dl>
+      </div>
+      <details class="qual-evidence">
+        <summary>View heatmaps and gate decision</summary>
+        <div class="qual-panels"><figure><img src="media/qualitative/cup-attention.jpeg" alt="LVLM attention for Cup handle" loading="lazy"><figcaption>LVLM attention</figcaption></figure>
+<figure><img src="media/qualitative/cup-correspondence.jpeg" alt="DINOv3 correspondence for Cup handle" loading="lazy"><figcaption>DINOv3 correspondence</figcaption></figure>
+<figure><img src="media/qualitative/cup-fused.jpeg" alt="Fused map + top 5 for Cup handle" loading="lazy"><figcaption>Fused map + top 5</figcaption></figure>
+<figure><img src="media/qualitative/cup-candidate.jpeg" alt="Selected point before gating for Cup handle" loading="lazy"><figcaption>Selected point before gating</figcaption></figure></div>
+        <p class="qual-score">Gate score <strong>1.230</strong> · Threshold <strong>0.675</strong></p>
+      </details>
+    </article>
+<article class="qual-card reveal">
+      <img class="qual-target" src="media/qualitative/rim-target.jpeg" alt="Table scene with a cake and a glass whose rim cannot be visually grounded" loading="lazy">
+      <div class="qual-content">
+        <div class="qual-meta">PU <span>Qwen2.5-VL-7B</span></div>
+        <h3>{Glass - rim}</h3>
+        <p>The glass rim cannot be visually grounded. PAGER rejects the candidate point.</p>
+        <p class="qual-ground-truth">Ground truth <strong>None</strong></p>
+        <dl class="qual-output">
+          <div class="qual-correct"><dt>PAGER</dt><dd>None <span>✓ Correct</span></dd></div>
+          <div class="qual-incorrect"><dt>Baseline</dt><dd>Point <span>✕ Incorrect</span></dd></div>
+        </dl>
+      </div>
+      <details class="qual-evidence">
+        <summary>View heatmaps and gate decision</summary>
+        <div class="qual-panels"><figure><img src="media/qualitative/rim-attention.jpeg" alt="LVLM attention for Glass rim" loading="lazy"><figcaption>LVLM attention</figcaption></figure>
+<figure><img src="media/qualitative/rim-correspondence.jpeg" alt="DINOv3 correspondence for Glass rim" loading="lazy"><figcaption>DINOv3 correspondence</figcaption></figure>
+<figure><img src="media/qualitative/rim-fused.jpeg" alt="Fused map + top 5 for Glass rim" loading="lazy"><figcaption>Fused map + top 5</figcaption></figure>
+<figure><img src="media/qualitative/rim-candidate.jpeg" alt="Selected point before gating for Glass rim" loading="lazy"><figcaption>Selected point before gating</figcaption></figure></div>
+        <p class="qual-score">Gate score <strong>−1.238</strong> · Threshold <strong>0.813</strong></p>
+      </details>
+    </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="results"><div class="wrap"><div class="section-title reveal"><div class="eyebrow results-eyebrow">RESULTS · PartCan-Matched</div><h2>Clear gains over the baseline.</h2><p>On 400 matched PG–OU–PU triplets with Qwen2.5-VL-7B, PAGER improves positive-pointing accuracy and Avg-PU.</p></div><div class="results-comparison reveal"><article class="gain-card"><div class="gain-head"><h3>Positive pointing accuracy</h3><div class="gain-delta">+10.25 <span>pp</span><small>over Baseline</small></div></div><div class="gain-lines"><div class="gain-line"><div class="gain-line-label"><span>PAGER</span><strong>29.00%</strong></div><div class="gain-track"><div class="gain-fill" style="width:29%"></div></div></div><div class="gain-line"><div class="gain-line-label"><span>Baseline</span><strong>18.75%</strong></div><div class="gain-track"><div class="gain-fill baseline" style="width:18.75%"></div></div></div></div></article><article class="gain-card"><div class="gain-head"><div class="gain-title"><h3>Avg-PU</h3><div class="avgpu-formula" aria-label="Avg-PU equals the sum of PG positive-pointing accuracy and PU rejection accuracy divided by two"><span class="avgpu-numerator">PG positive-pointing accuracy + PU rejection accuracy</span><span class="avgpu-denominator">2</span></div></div><div class="gain-delta">+5.88 <span>pp</span><small>over Baseline</small></div></div><div class="gain-lines"><div class="gain-line"><div class="gain-line-label"><span>PAGER</span><strong>59.13%</strong></div><div class="gain-track"><div class="gain-fill" style="width:59.13%"></div></div></div><div class="gain-line"><div class="gain-line-label"><span>Baseline</span><strong>53.25%</strong></div><div class="gain-track"><div class="gain-fill baseline" style="width:53.25%"></div></div></div></div></article></div></div></section>
+<section class="section citation-section" id="bibtex"><div class="wrap citation-wrap"><div class="citation-heading"><h2>BibTeX</h2><button type="button" id="copy-bibtex">Copy BibTeX</button></div><p class="citation-note">Public release coming soon. Citation details will be updated with the arXiv release.</p><pre><code id="bibtex-code">@misc{heo_point_or_abstain,
+  title  = {Point or Abstain: A Benchmark and Training-Free Method
+            for Part Grounding with {LVLMs}},
+  author = {Heo, Yelin and Kim, Jin Hyun and Hong, Sungeun
+            and Kim, Daekyum},
+  note   = {Manuscript. Public release forthcoming}
+}</code></pre><span id="copy-status" role="status" aria-live="polite"></span></div></section>
+</main>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');if(e.target.classList.contains('results-layout'))e.target.querySelector('.bar-group').classList.add('animated');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.pause();v.removeAttribute('autoplay')});
+document.getElementById('copy-bibtex').addEventListener('click',async()=>{const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText(document.getElementById('bibtex-code').textContent);status.textContent='Copied to clipboard.';}catch{status.textContent='Select the citation text to copy it.';}});
+const sectionLinks=[...document.querySelectorAll('.publication-nav nav a')];
+const navSections=sectionLinks.map(a=>document.querySelector(a.hash));
+let navTick=false;
+function updateSectionNav(){
+ const atBottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8;
+ let active=atBottom?navSections.at(-1):null;
+ if(!active)for(const section of navSections){if(section.getBoundingClientRect().top<=150)active=section;}
+ sectionLinks.forEach(a=>{const current=!!active&&a.hash==='#'+active.id;a.classList.toggle('is-current',current);if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+ navTick=false;
+}
+window.addEventListener('scroll',()=>{if(!navTick){navTick=true;requestAnimationFrame(updateSectionNav);}},{passive:true});
+window.addEventListener('resize',updateSectionNav);
+window.addEventListener('load',updateSectionNav);
+updateSectionNav();
+</script></body></html>

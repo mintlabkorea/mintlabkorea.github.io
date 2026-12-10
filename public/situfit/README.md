@@ -1,5 +1,7 @@
 # SituFit · VERSO-Bench
 
+**[Open the SituFit project page →](https://mintlab.korea.ac.kr/situfit/)**
+
 Project page for **SituFit: Reasoning about Relative Object Suitability under Task, State, and Relation Changes**.
 
 ## Current status
@@ -21,3 +23,4 @@ The intended address is `https://yun265.github.io/situfit/`. This is a planned U
 ## Attribution
 
 This page adapts the [Nerfies project page](https://nerfies.github.io/) and [template](https://github.com/nerfies/nerfies.github.io), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See TEMPLATE-NOTICE.md. Research images, data, and paper rights are separate from the website template.
+
